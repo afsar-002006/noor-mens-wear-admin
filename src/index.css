@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F5F0;
+  --color-gold: #C6A66B;
+  --color-gold-light: #D4B87A;
+  --color-gold-dark: #A88A52;
+  --color-charcoal: #292929;
+  --color-black: #111111;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #F7F5F0; }
+  ::-webkit-scrollbar-thumb { background: #C6A66B; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #A88A52; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-black text-white px-6 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-charcoal transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply border border-black text-black px-6 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-black hover:text-white transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-gold {
+    @apply bg-gold text-white px-6 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white px-6 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-red-700 transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .card {
+    @apply bg-white border border-gray-100 p-6 shadow-sm;
+  }
+  .input-field {
+    @apply w-full border border-gray-200 px-4 py-2.5 text-sm text-charcoal placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all duration-200 bg-white;
+  }
+  .label {
+    @apply block text-xs font-medium tracking-wider uppercase text-charcoal mb-2;
+  }
+  .badge-active {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-green-50 text-green-700 border border-green-200 rounded;
+  }
+  .badge-inactive {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded;
+  }
+  .badge-pending {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-yellow-50 text-yellow-700 border border-yellow-200 rounded;
+  }
+  .table-header {
+    @apply text-xs font-semibold tracking-widest uppercase text-gray-500 py-3 px-4 text-left border-b border-gray-100 bg-cream whitespace-nowrap;
+  }
+  .table-cell {
+    @apply text-sm text-charcoal py-3.5 px-4 border-b border-gray-50;
+  }
+  .page-title {
+    @apply font-display text-xl font-semibold text-black;
+  }
+  .page-subtitle {
+    @apply text-xs text-gray-400 tracking-wider mt-0.5;
+  }
+}
