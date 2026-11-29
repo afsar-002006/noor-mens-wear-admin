@@ -47,7 +47,8 @@ const Categories = () => {
       if (imageFile) {
         const ext = imageFile.name.split('.').pop()
         const path = `categories/${Date.now()}.${ext}`
-        await supabase.storage.from('product-images').upload(path, imageFile, { upsert: true })
+        const { error: upErr } = await supabase.storage.from('product-images').upload(path, imageFile, { upsert: true })
+        if (upErr) throw new Error(`Image upload failed: ${upErr.message}`)
         const { data: { publicUrl } } = supabase.storage.from('product-images').getPublicUrl(path)
         imageUrl = publicUrl
       }

@@ -96,14 +96,15 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
         const { file } = images[i]
         const ext  = file.name.split('.').pop()
         const path = `${productId}/${Date.now()}-${i}.${ext}`
-        const { error: upErr } = await supabase.storage.from('product-images').upload(path, file)
-        if (upErr) { toast.error(`Failed to upload image ${i+1}`); continue }
+        const { error: upErr } = await supabase.storage.from('product-images').upload(path, file, { upsert: true })
+        if (upErr) { toast.error(`Failed to upload image ${i+1}: ${upErr.message}`); continue }
         const { data: { publicUrl } } = supabase.storage.from('product-images').getPublicUrl(path)
-        await supabase.from('product_images').insert({
+        const { error: imgErr } = await supabase.from('product_images').insert({
           product_id: productId,
           url:        publicUrl,
           is_primary: !isEdit && i===0 && existingImages.length===0,
         })
+        if (imgErr) toast.error(`Image saved to storage, but DB link failed: ${imgErr.message}`)
       }
 
       onSuccess()
