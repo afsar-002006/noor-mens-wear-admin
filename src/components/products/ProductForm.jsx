@@ -34,7 +34,6 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
   const validate = () => {
     const e = {}
     if (!form.name.trim()) e.name = 'Name is required'
-    if (!form.price || isNaN(form.price) || Number(form.price)<=0) e.price = 'Valid price required'
     if (!form.category_id) e.category_id = 'Category required'
     setErrors(e); return Object.keys(e).length===0
   }
@@ -64,7 +63,7 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
         description:    form.description.trim(),
         sku:            form.sku.trim()||null,
         category_id:    form.category_id||null,
-        price:          parseFloat(form.price),
+        price:          form.price ? parseFloat(form.price) : 0,
         discount_price: form.discount_price ? parseFloat(form.discount_price) : null,
         stock_quantity: parseInt(form.stock_quantity)||0,
         status:         form.status,
@@ -145,8 +144,8 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
             {categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </F>
-        <F label="Price (₹) *" error={errors.price}>
-          <input type="number" min="0" step="0.01" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} className={`input-field ${errors.price?'border-red-400':''}`} placeholder="0.00"/>
+        <F label="Price (Optional)" error={errors.price}>
+          <input type="number" min="0" step="0.01" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} className={`input-field ${errors.price?'border-red-400':''}`} placeholder="Optional — Contact Admin for Price"/>
         </F>
         <F label="Discount Price (₹)">
           <input type="number" min="0" step="0.01" value={form.discount_price} onChange={e=>setForm({...form,discount_price:e.target.value})} className="input-field" placeholder="0.00"/>

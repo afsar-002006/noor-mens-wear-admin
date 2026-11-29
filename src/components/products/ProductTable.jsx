@@ -31,7 +31,6 @@ const ProductTable = ({ products = [], onEdit, onView, onDelete, onToggleFeature
                   <p className="text-sm font-semibold text-charcoal leading-snug">{p.name}</p>
                   <p className="text-xs text-gray-400 mt-0.5">{p.categories?.name || 'Uncategorized'}{p.sku ? ` · ${p.sku}` : ''}</p>
                   <div className="flex items-center gap-3 mt-2">
-                    <span className="text-base font-bold text-black">₹{Number(p.price || 0).toLocaleString('en-IN')}</span>
                     <span className={`text-xs font-semibold ${p.stock_quantity === 0 ? 'text-red-600' : p.stock_quantity < 10 ? 'text-orange-500' : 'text-green-600'}`}>
                       Stock: {p.stock_quantity}
                     </span>
@@ -92,11 +91,11 @@ const ProductTable = ({ products = [], onEdit, onView, onDelete, onToggleFeature
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px]">
           <thead>
-            <tr>{['Product','Category','Price','Sizes','Stock','New Arrival','Status','Actions'].map(h=><th key={h} className="table-header">{h}</th>)}</tr>
+            <tr>{['Product','Category','Sizes','Stock','New Arrival','Status','Actions'].map(h=><th key={h} className="table-header">{h}</th>)}</tr>
           </thead>
           <tbody>
             {products.length===0
-              ? <tr><td colSpan={8} className="text-center py-16 text-sm text-gray-400 tracking-wider uppercase">No products found</td></tr>
+              ? <tr><td colSpan={7} className="text-center py-16 text-sm text-gray-400 tracking-wider uppercase">No products found</td></tr>
               : products.map(p => {
                 const img = p.product_images?.find(i=>i.is_primary)?.url || p.product_images?.[0]?.url
                 return (
@@ -113,10 +112,6 @@ const ProductTable = ({ products = [], onEdit, onView, onDelete, onToggleFeature
                       </div>
                     </td>
                     <td className="table-cell text-xs text-gray-500">{p.categories?.name||'—'}</td>
-                    <td className="table-cell">
-                      <p className="text-sm font-semibold">₹{Number(p.price||0).toLocaleString('en-IN')}</p>
-                      {p.discount_price && <p className="text-xs text-gray-400 line-through">₹{Number(p.discount_price).toLocaleString('en-IN')}</p>}
-                    </td>
                     <td className="table-cell">
                       <div className="flex flex-wrap gap-1 max-w-[140px]">
                         {p.sizes?.length > 0
