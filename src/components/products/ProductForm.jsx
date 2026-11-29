@@ -15,7 +15,6 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
   const [form, setForm] = useState({
     name:           product?.name||'',
     description:    product?.description||'',
-    sku:            product?.sku||'',
     category_id:    product?.category_id||'',
     price:          product?.price||'',
     discount_price: product?.discount_price||'',
@@ -61,7 +60,7 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
         name:           form.name.trim(),
         slug:           isEdit ? (product?.slug || `${slugBase}-${Date.now().toString().slice(-4)}`) : `${slugBase}-${Date.now().toString().slice(-4)}`,
         description:    form.description.trim(),
-        sku:            form.sku.trim()||null,
+        sku:            form.sku?.trim()||null,
         category_id:    form.category_id||null,
         price:          form.price ? parseFloat(form.price) : 0,
         discount_price: form.discount_price ? parseFloat(form.discount_price) : null,
@@ -124,14 +123,9 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <F label="Product Name *" error={errors.name}>
+      <F label="Product Name *" error={errors.name}>
           <input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className={`input-field ${errors.name?'border-red-400':''}`} placeholder="e.g. Classic Linen Suit"/>
         </F>
-        <F label="SKU">
-          <input value={form.sku} onChange={e=>setForm({...form,sku:e.target.value})} className="input-field" placeholder="e.g. NOOR-001"/>
-        </F>
-      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <F label="Category *" error={errors.category_id}>

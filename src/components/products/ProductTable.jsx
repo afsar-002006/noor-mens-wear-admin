@@ -29,7 +29,7 @@ const ProductTable = ({ products = [], onEdit, onView, onDelete, onToggleFeature
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-charcoal leading-snug">{p.name}</p>
-                  <p className="text-xs text-gray-400 mt-0.5">{p.categories?.name || 'Uncategorized'}{p.sku ? ` · ${p.sku}` : ''}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{p.categories?.name || 'Uncategorized'}</p>
                   <div className="flex items-center gap-3 mt-2">
                     <span className={`text-xs font-semibold ${p.stock_quantity === 0 ? 'text-red-600' : p.stock_quantity < 10 ? 'text-orange-500' : 'text-green-600'}`}>
                       Stock: {p.stock_quantity}
@@ -107,7 +107,6 @@ const ProductTable = ({ products = [], onEdit, onView, onDelete, onToggleFeature
                         </div>
                         <div>
                           <p className="text-sm font-medium text-charcoal">{p.name}</p>
-                          {p.sku && <p className="font-mono text-[11px] text-gray-400">{p.sku}</p>}
                         </div>
                       </div>
                     </td>
