@@ -5,8 +5,9 @@ import { useLocation } from 'react-router-dom'
 
 const PAGE_NAMES = {
   '/dashboard': 'Dashboard', '/products': 'Products', '/products/new': 'Add Product',
-  '/categories': 'Categories', '/orders': 'Orders', '/customers': 'Customers',
-  '/inventory': 'Inventory', '/coupons': 'Coupons', '/reports': 'Reports', '/settings': 'Settings',
+  '/categories': 'Categories', '/orders': 'Orders', '/invoices': 'Invoices / Bills',
+  '/customers': 'Customers', '/inventory': 'Inventory', '/coupons': 'Coupons',
+  '/reports': 'Reports', '/settings': 'Settings',
 }
 
 const Navbar = ({ setMobileOpen }) => {

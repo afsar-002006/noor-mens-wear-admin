@@ -14,9 +14,9 @@ const OrderDetails = ({ order }) => (
       </div>
       <div>
         <p className="label">Customer</p>
-        <p className="text-sm font-medium">{order.profiles?.full_name||'Guest'}</p>
+        <p className="text-sm font-medium">{order.shipping_name || order.profiles?.full_name || 'Guest'}</p>
         <p className="text-xs text-gray-400">{order.profiles?.email}</p>
-        {order.profiles?.phone && <p className="text-xs text-gray-400">{order.profiles.phone}</p>}
+        {(order.shipping_phone || order.profiles?.phone) && <p className="text-xs text-gray-400">{order.shipping_phone || order.profiles?.phone}</p>}
       </div>
       <div>
         <p className="label">Amount</p>
@@ -42,14 +42,14 @@ const OrderDetails = ({ order }) => (
         {(order.order_items||[]).length === 0
           ? <p className="text-sm text-gray-400 text-center py-4">No items</p>
           : (order.order_items||[]).map((item, i) => {
-            const img = item.products?.product_images?.find(x=>x.is_primary)?.image_url || item.products?.product_images?.[0]?.image_url
+            const img = item.products?.product_images?.find(x=>x.is_primary)?.url || item.products?.product_images?.[0]?.url
             return (
               <div key={i} className="flex items-center gap-3 p-3">
                 <div className="w-12 h-12 bg-cream border border-gray-100 flex-shrink-0 overflow-hidden">
                   {img ? <img src={img} alt="" className="w-full h-full object-cover"/> : <div className="w-full h-full bg-gray-100"/>}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium truncate">{item.products?.name||'Product'}</p>
+                  <p className="text-sm font-medium truncate">{item.product_name || item.products?.name || 'Product'}</p>
                   <p className="text-xs text-gray-400">
                     {item.size && `Size: ${item.size}`}{item.color && ` · Color: ${item.color}`}
                   </p>

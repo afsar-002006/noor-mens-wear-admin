@@ -69,3 +69,21 @@
     @apply text-xs text-gray-400 tracking-wider mt-0.5;
   }
 }
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body, main {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #invoice-print {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}

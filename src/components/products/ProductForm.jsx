@@ -133,37 +133,27 @@ const ProductForm = ({ product, categories = [], onSuccess }) => {
         </F>
       </div>
 
-      <F label="Description">
-        <textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} rows={3} className="input-field resize-none" placeholder="Product description..."/>
-      </F>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <F label="Category *" error={errors.category_id}>
           <select value={form.category_id} onChange={e=>setForm({...form,category_id:e.target.value})} className={`input-field ${errors.category_id?'border-red-400':''}`}>
             <option value="">Select Category</option>
             {categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </F>
-        <F label="Price (Optional)" error={errors.price}>
-          <input type="number" min="0" step="0.01" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} className={`input-field ${errors.price?'border-red-400':''}`} placeholder="Optional — Contact Admin for Price"/>
-        </F>
-        <F label="Discount Price (₹)">
-          <input type="number" min="0" step="0.01" value={form.discount_price} onChange={e=>setForm({...form,discount_price:e.target.value})} className="input-field" placeholder="0.00"/>
-        </F>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <F label="Stock Quantity">
           <input type="number" min="0" value={form.stock_quantity} onChange={e=>setForm({...form,stock_quantity:e.target.value})} className="input-field"/>
         </F>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <F label="Status">
           <select value={form.status} onChange={e=>setForm({...form,status:e.target.value})} className="input-field capitalize">
             {STATUSES.map(s=><option key={s} value={s}>{s}</option>)}
           </select>
         </F>
-        <div className="flex items-center gap-3 mt-6">
+        <div className="flex items-center gap-3 sm:mt-6">
           <input type="checkbox" id="feat" checked={form.is_featured} onChange={e=>setForm({...form,is_featured:e.target.checked})} className="w-4 h-4 accent-[#C6A66B]"/>
-          <label htmlFor="feat" className="text-sm font-medium text-charcoal">Featured Product</label>
+          <label htmlFor="feat" className="text-sm font-medium text-charcoal">Featured Product (New Arrival)</label>
         </div>
       </div>
 

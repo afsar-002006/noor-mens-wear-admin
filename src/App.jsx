@@ -17,6 +17,7 @@ import Customers  from './pages/Customers'
 import Inventory  from './pages/Inventory'
 import Coupons    from './pages/Coupons'
 import Reports    from './pages/Reports'
+import Invoices   from './pages/Invoices'
 import Settings   from './pages/Settings'
 import NotFound   from './pages/NotFound'
 
@@ -52,6 +53,7 @@ function AppRoutes() {
         <Route path="inventory"  element={<Inventory />} />
         <Route path="coupons"    element={<Coupons />} />
         <Route path="reports"    element={<Reports />} />
+        <Route path="invoices"   element={<Invoices />} />
         <Route path="settings"   element={<Settings />} />
       </Route>
       <Route path="*" element={<NotFound />} />

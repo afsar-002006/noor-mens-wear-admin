@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, Package, Tag, ShoppingBag, Users,
-  Warehouse, Ticket, BarChart3, Settings, LogOut,
+  Warehouse, Ticket, BarChart3, FileText, Settings, LogOut,
   ChevronLeft, ChevronRight
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -14,6 +14,7 @@ const NAV = [
   { label: 'Products',   path: '/products',   icon: Package },
   { label: 'Categories', path: '/categories', icon: Tag },
   { label: 'Orders',     path: '/orders',     icon: ShoppingBag },
+  { label: 'Invoices',   path: '/invoices',   icon: FileText },
   { label: 'Customers',  path: '/customers',  icon: Users },
   { label: 'Inventory',  path: '/inventory',  icon: Warehouse },
   { label: 'Coupons',    path: '/coupons',    icon: Ticket },
